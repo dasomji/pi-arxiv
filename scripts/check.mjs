@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { closeSync, mkdirSync, openSync, readFileSync } from 'node:fs';
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 const mode = process.argv[2];
 if (!['fast', 'full'].includes(mode)) throw new Error('Expected fast or full');
@@ -17,7 +17,7 @@ const files = spawnSync('git', ['ls-files', '-z', '--cached', '--others', '--exc
   encoding: 'utf8',
 });
 if (files.status !== 0) throw new Error('Cannot enumerate repository files');
-const tracked = [...new Set(files.stdout.split('\0').filter(Boolean))];
+const tracked = [...new Set(files.stdout.split('\0').filter((file) => file && existsSync(file)))];
 let selected = tracked;
 if (mode === 'fast') {
   const diff = spawnSync('git', ['diff', '--name-only', '-z', 'HEAD'], { encoding: 'utf8' });
