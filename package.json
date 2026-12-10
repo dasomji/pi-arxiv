@@ -23,7 +23,10 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:fast": "node scripts/check.mjs fast",
+    "check:full": "node scripts/check.mjs full",
+    "hooks:install": "node scripts/install-hooks.mjs"
   },
   "dependencies": {
     "fast-xml-parser": "5.10.1"
@@ -39,6 +42,9 @@
     "@earendil-works/pi-coding-agent": "latest",
     "@earendil-works/pi-tui": "latest",
     "@types/node": "latest",
+    "@typescript-eslint/parser": "8.75.0",
+    "eslint": "10.16.0",
+    "prettier": "3.10.2",
     "typebox": "latest",
     "typescript": "latest"
   },
@@ -52,5 +58,10 @@
   "bugs": {
     "url": "https://github.com/dasomji/pi-arxiv/issues"
   },
-  "homepage": "https://github.com/dasomji/pi-arxiv#readme"
+  "homepage": "https://github.com/dasomji/pi-arxiv#readme",
+  "kitchen": {
+    "tests": [
+      "test"
+    ]
+  }
 }

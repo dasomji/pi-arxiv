@@ -8,11 +8,13 @@ One Pi extension for arXiv discovery, exact lookup, and full-paper Markdown fetc
 - `arxiv_paper` — exact metadata lookup by arXiv ID or URL.
 - `arxiv_fetch2md` — fetch a paper body as Markdown via [arxiv2md](https://arxiv2md.org/) and save it locally.
 
-`arxiv_fetch2md` uses arxiv2md instead of PDF scraping. arxiv2md parses arXiv's structured HTML when available, which generally preserves sections and math better than PDF extraction.
+`arxiv_fetch2md` uses arxiv2md instead of PDF scraping. The conversion service is external; output quality and availability are not guaranteed by this package.
+
+Tool registration: `extensions/index.ts#piArxiv`; metadata: `extensions/index.ts#searchPapers`, `extensions/index.ts#lookupPaper`; conversion: `extensions/index.ts#fetchMarkdownFromArxiv2md`. External conversion quality is an unverified service property.
 
 ## Library folder setup
 
-Fetched Markdown papers are saved to a local library folder.
+Choose a product-owned library folder outside every checkout. Configuration/discovery: `extensions/index.ts#configureLibrary`, `extensions/index.ts#discoverLibraries`; writes: `extensions/index.ts#saveMarkdown`. Custom paths have no worktree guard.
 
 On first fetch, if no folder is configured, the extension searches for likely paper/library folders such as `~/Documents/Papers`, `~/Papers`, `~/Research`, `~/Documents/Arxiv`, and Obsidian vaults. In interactive Pi it asks which one to use, offers a recommended `~/Documents/Arxiv` folder when none exists, and saves the choice in:
 
@@ -29,7 +31,7 @@ You can reconfigure any time:
 For non-interactive runs, set:
 
 ```bash
-export PI_ARXIV_LIBRARY="$HOME/Documents/Arxiv"
+PI_ARXIV_LIBRARY="$HOME/Documents/Arxiv" pi -e .
 ```
 
 or let the extension create/use `~/Documents/Arxiv`.
@@ -61,6 +63,8 @@ This extension was inspired by the Pi arXiv plugins that came before it:
 - [pi-arxivist](https://pi.dev/packages/pi-arxivist?name=arxiv)
 
 ## Notes
+
+Bounds/deadline/cancellation: `extensions/fetch-text.ts#MAX_REMOTE_BYTES`, `extensions/fetch-text.ts#fetchBoundedText`, `extensions/fetch-text.ts#readBoundedText`; throttle: `extensions/index.ts#rateLimitArxivApi`.
 
 - Remote XML and Markdown responses are limited to 20 MiB and 120 seconds per request, including body reads. Caller cancellation remains supported.
 - arXiv API calls are throttled with a 3 second delay between requests, following arXiv's guidance for repeated API calls.
