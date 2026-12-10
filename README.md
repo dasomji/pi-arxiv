@@ -14,7 +14,7 @@ Tool registration: `extensions/index.ts#piArxiv`; metadata: `extensions/index.ts
 
 ## Library folder setup
 
-Choose a product-owned library folder outside every checkout. Configuration/discovery: `extensions/index.ts#configureLibrary`, `extensions/index.ts#discoverLibraries`; writes: `extensions/index.ts#saveMarkdown`. Custom paths have no worktree guard.
+Papers are saved to a local library folder. Configuration/discovery: `extensions/index.ts#configureLibrary`, `extensions/index.ts#discoverLibraries`; writes: `extensions/index.ts#saveMarkdown`.
 
 On first fetch, if no folder is configured, the extension searches for likely paper/library folders such as `~/Documents/Papers`, `~/Papers`, `~/Research`, `~/Documents/Arxiv`, and Obsidian vaults. In interactive Pi it asks which one to use, offers a recommended `~/Documents/Arxiv` folder when none exists, and saves the choice in:
 
@@ -31,7 +31,7 @@ You can reconfigure any time:
 For non-interactive runs, set:
 
 ```bash
-PI_ARXIV_LIBRARY="$HOME/Documents/Arxiv" pi -e .
+export PI_ARXIV_LIBRARY="$HOME/Documents/Arxiv"
 ```
 
 or let the extension create/use `~/Documents/Arxiv`.

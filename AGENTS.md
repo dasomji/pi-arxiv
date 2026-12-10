@@ -1,6 +1,6 @@
 # Agent guide
 
-Kitchen contract: v1
+Kitchen contract: v5
 
 Read [development](docs/agents/development.md) for checkout setup and [verification](docs/agents/verify.md) for checks and coverage limits. Shared terms are in [GLOSSARY.md](GLOSSARY.md); decisions and boundaries are under docs.
 

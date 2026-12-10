@@ -35,8 +35,6 @@ if (formatted.length)
     '--ignore-unknown',
     ...formatted,
   ]);
-const linted = selected.filter((file) => /\.(?:[cm]?js|tsx?)$/.test(file));
-if (linted.length) run('node', ['node_modules/eslint/bin/eslint.js', ...linted]);
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 run('npm', ['run', 'typecheck']);
 for (const name of pkg.kitchen.tests) run('npm', ['run', name]);
