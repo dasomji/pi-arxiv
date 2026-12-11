@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.kitchen/
+.pi/
+scripts/check_refs.py
+package-lock.json
