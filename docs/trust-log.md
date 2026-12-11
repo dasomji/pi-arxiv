@@ -17,3 +17,12 @@
 - Scope: this migration PR; users' runtime logins, keys, configuration and output. Phase applies only to Daniel's developer/CI secrets, if any.
 - Rule: none.
 - Link: https://github.com/dasomji/pi-arxiv/pull/3
+
+## 2026-12-11 · Merge #2 (protobufjs 7.6.4/7.6.5 → 7.6.6, lockfile only) under R1
+
+- Case: security sweep PR #2 refreshes only `package-lock.json`: the nested development copy of protobufjs under the Pi SDK chain moves from 7.6.4/7.6.5 to 7.6.6 (GHSA-85hq-9rm8-3w8q, GHSA-vr58-973w-rrxh). No packaged source, manifest, API or credential change. A merge to `main` publishes nothing; npm publication runs only on `v*` tags.
+- Proposal: audit run 2026-12-11; merge once the PR CI added by the contract v5 PR is green on the exact head.
+- Decision: rule R1 (dependency PRs, level 3) in the installed register, kitchen release 9d0f05a2ae; Daniel's 2026-12-10 decision in the Audit-Entscheidungen thread, "Erst CI, dann Updates" (first PR CI per Pi extension, then merge the protobufjs PRs on green, no publish).
+- Scope: this PR only; squash merge after green CI on the head carrying this entry. No tag, no npm publish.
+- Rule: R1.
+- Link: https://github.com/dasomji/pi-arxiv/pull/2
