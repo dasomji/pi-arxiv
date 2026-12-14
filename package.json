@@ -29,7 +29,7 @@
     "hooks:install": "node scripts/install-hooks.mjs"
   },
   "dependencies": {
-    "fast-xml-parser": "5.10.1"
+    "fast-xml-parser": "5.12.1"
   },
   "peerDependencies": {
     "@earendil-works/pi-ai": "*",
@@ -41,9 +41,9 @@
     "@earendil-works/pi-ai": "latest",
     "@earendil-works/pi-coding-agent": "latest",
     "@earendil-works/pi-tui": "latest",
-    "@types/node": "latest",
-    "prettier": "3.10.2",
-    "typebox": "latest",
+    "@types/node": "26.6.12",
+    "prettier": "3.10.3",
+    "typebox": "1.4.9",
     "typescript": "latest"
   },
   "publishConfig": {
