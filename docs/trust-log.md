@@ -26,3 +26,11 @@
 - Scope: this PR only; squash merge after green CI on the head carrying this entry. No tag, no npm publish.
 - Rule: R1.
 - Link: https://github.com/dasomji/pi-arxiv/pull/2
+
+## 2026-12-14 · Merge #4 (weekly dependency update) under R1
+- Case: weekly dependency PR #4 changes only version entries in `package.json` and the matching `package-lock.json` entries: runtime dependency fast-xml-parser 5.10.1 → 5.12.1 (minor; no default or entity-handling change; an unmatched closing tag no longer throws, and strnum 2.5 can type numeric-looking text differently), plus devDependencies @types/node and typebox pinned from `latest` to 26.6.12 and 1.4.9, and prettier 3.10.3. Nothing is published at merge. Watch: CI has no parsing test, so run one live arXiv search before the next tagged release. Cross-family consequence check (Claude Opus): agree.
+- Proposal: audit run 2026-12-14; merge once CI is green on the exact head carrying this entry.
+- Decision: rule R1 (dependency PRs, level 3) in the installed register, kitchen release 9d0f05a2ae.
+- Scope: this PR only; squash merge after green CI on the head; an exact revert is covered on failure.
+- Rule: R1.
+- Link: https://github.com/dasomji/pi-arxiv/pull/4
