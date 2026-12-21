@@ -35,3 +35,12 @@
 - Scope: this PR only; squash merge after green CI on the head; an exact revert is covered on failure.
 - Rule: R1.
 - Link: https://github.com/dasomji/pi-arxiv/pull/4
+
+## 2026-12-21 · Merge #5 (weekly dependency update) under R1
+
+- Case: weekly dependency PR #5 changes only version entries in `package.json` and `package-lock.json`: `typebox` 1.4.9 → 1.4.10 (dev and peer) and the dev dependency `typescript`, whose specifier goes from `latest` to `7.1.2` (locked 7.0.2 → 7.1.2), so it no longer floats. No runtime effect. Undone by an exact revert; nothing deploys on merge.
+- Proposal: audit run 2026-12-21; cross-family consequence check (Claude Opus): agree, covered.
+- Decision: rule R1 (dependency PRs, level 3) in the installed register, kitchen release 9d0f05a2ae.
+- Scope: this PR only; squash merge after green CI on the exact head carrying this entry; an exact revert is covered on failure.
+- Rule: R1.
+- Link: https://github.com/dasomji/pi-arxiv/pull/5
