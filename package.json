@@ -43,8 +43,8 @@
     "@earendil-works/pi-tui": "latest",
     "@types/node": "26.6.12",
     "prettier": "3.10.3",
-    "typebox": "1.4.9",
-    "typescript": "latest"
+    "typebox": "1.4.10",
+    "typescript": "7.1.2"
   },
   "publishConfig": {
     "access": "public"
