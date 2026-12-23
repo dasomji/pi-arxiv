@@ -26,4 +26,4 @@ Daniel's decisions 10+11, "Nutzer-Sache, n.a.", apply to this package. Runtime l
 
 No Daniel-owned developer/CI secrets are required by the checked-in tooling. Publishing uses npm OIDC trusted publishing (`.github/workflows/publish.yml#publish`, `.github/workflows/publish.yml#permissions`), without a stored npm token. There is therefore no S1 Phase linkage requirement for this migration. This does not claim that users' credentials or existing output were inspected or migrated.
 
-The migration adds Prettier and keeps the existing `npm run typecheck` gate on the base compiler version, TypeScript 7.0.2 (`package-lock.json#node_modules/typescript`). No TypeScript-aware ESLint parser is added because its peer range would downgrade that compiler. Semantic checking remains in `package.json#scripts`; separate lint coverage is absent.
+Separate lint coverage remains absent; semantic checking runs through `package.json#scripts`. See the [compiler compatibility rationale](../adr/0002-lint-compiler-compatibility.md#0002--preserve-compiler-compatibility) before adding a parser.
