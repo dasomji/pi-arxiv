@@ -8,7 +8,7 @@ One Pi extension for arXiv discovery, exact lookup, and full-paper Markdown fetc
 - `arxiv_paper` — exact metadata lookup by arXiv ID or URL.
 - `arxiv_fetch2md` — fetch a paper body as Markdown via [arxiv2md](https://arxiv2md.org/) and save it locally.
 
-`arxiv_fetch2md` uses arxiv2md instead of PDF scraping. The conversion service is external; output quality and availability are not guaranteed by this package.
+The conversion service's availability is not guaranteed. For why conversion uses an external service, see the [Markdown conversion decision](docs/adr/0001-structured-html-markdown.md#0001--use-structured-html-through-arxiv2md).
 
 Tool registration: `extensions/index.ts#piArxiv`; metadata: `extensions/index.ts#searchPapers`, `extensions/index.ts#lookupPaper`; conversion: `extensions/index.ts#fetchMarkdownFromArxiv2md`. External conversion quality is an unverified service property.
 

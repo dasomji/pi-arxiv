@@ -18,12 +18,12 @@ Install with `npm run hooks:install` (`scripts/install-hooks.mjs#marker`). `scri
 
 Load the checkout in a disposable Pi profile with an explicit outside-checkout PI_ARXIV_LIBRARY. Inspect search, exact lookup and Markdown-fetch registration and library selection (`extensions/index.ts#piArxiv`, `extensions/index.ts#configureLibrary`). The local security suite uses fake responses; it does not prove normal search/lookup/fetch results, third-party availability, rate limits or paper quality.
 
-Limitation: a live Pi host/network journey is manual and is not claimed by this tooling/docs adoption. Web/device journeys, database migration, app-login seeding and web-service boot are inapplicable to this in-process extension. No no-op journey command was added.
+Before tagging a release, run one live arXiv search, lookup and Markdown fetch in a disposable Pi profile with an external library. CI only parses a toy feed (`test/security.test.mjs#test`); it does not exercise a real response through `extensions/index.ts#searchPapers`.
 
-## Contract applicability: S1 and D2
+Limitation: a live Pi host/network journey is manual and is not covered by automated checks. Web/device journeys, database migration, app-login seeding and web-service boot are inapplicable to this in-process extension.
 
-Daniel's decisions 10+11, "Nutzer-Sache, n.a.", apply to this package. Runtime logins, keys, configuration and generated output belong to the user; S1 and D2 are not applicable to that user-owned state (`extensions/index.ts#configureLibrary`, `extensions/index.ts#saveMarkdown`). Isolate manual development runs from real user state.
+## Runtime ownership and compiler compatibility
 
-No Daniel-owned developer/CI secrets are required by the checked-in tooling. Publishing uses npm OIDC trusted publishing (`.github/workflows/publish.yml#publish`, `.github/workflows/publish.yml#permissions`), without a stored npm token. There is therefore no S1 Phase linkage requirement for this migration. This does not claim that users' credentials or existing output were inspected or migrated.
+Follow the [runtime ownership decision](../out-of-scope/managed-runtime-state.md#repository-managed-runtime-state) and isolate manual development runs from real user state. Limitation: these checks do not inspect or migrate user credentials or existing output.
 
-The migration adds Prettier and keeps the existing `npm run typecheck` gate on the base compiler version, TypeScript 7.0.2 (`package-lock.json#node_modules/typescript`). No TypeScript-aware ESLint parser is added because its peer range would downgrade that compiler. Semantic checking remains in `package.json#scripts`; separate lint coverage is absent.
+Separate lint coverage remains absent; semantic checking runs through `package.json#scripts`. See the [compiler compatibility rationale](../adr/0002-lint-compiler-compatibility.md#0002--preserve-compiler-compatibility) before adding a parser.

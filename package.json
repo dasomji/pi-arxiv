@@ -1,6 +1,6 @@
 {
   "name": "@wienerberliner/pi-arxiv",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "arXiv search, lookup, and Markdown fetching tools for pi.",
   "keywords": [
     "pi-package",
