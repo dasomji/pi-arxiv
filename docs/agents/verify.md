@@ -1,13 +1,13 @@
 # Verification toolbox
 
-Wrappers use `scripts/check.mjs#run`: one result line, full diagnostic output in ignored `.kitchen/logs/` (`.gitignore`). For individual checks, define this helper once in a POSIX shell at the repository root:
+Wrappers use `scripts/check.mjs#run`: one result line, full diagnostic output in ignored `.kitchen/logs/` (`.gitignore`). For individual checks, define this helper once in a POSIX-compatible shell (sh, bash or zsh) at the repository root:
 
 ```sh
 check() (
   name=$1
   shift
   mkdir -p .kitchen/logs || exit
-  log=$(mktemp ".kitchen/logs/$name.XXXXXX.log") || exit
+  log=$(mktemp ".kitchen/logs/$name.XXXXXX") || exit
   if "$@" >"$log" 2>&1; then
     printf 'PASS: %s; log: %s\n' "$name" "$log"
   else
