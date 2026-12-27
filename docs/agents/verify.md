@@ -1,14 +1,32 @@
 # Verification toolbox
 
-Wrappers use `scripts/check.mjs#run`: one result line, full diagnostic output in ignored `.kitchen/logs/`. Underlying diagnostics print directly and are captured by the wrappers.
+Wrappers use `scripts/check.mjs#run`: one result line, full diagnostic output in ignored `.kitchen/logs/` (`.gitignore`). For individual checks, define this helper once in a POSIX-compatible shell (sh, bash or zsh) at the repository root:
 
-| Check                | Coverage                                                                                                                    | Runtime / output                    | Use                                                   |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- | ----------------------------------------------------- |
-| `npm run check:fast` | Changed-file Prettier, full TypeScript, all retained assertions, all doc references; full-file fallback with no changed set | Roughly 5–30 s / one line plus log  | Each commit; full-suite fallback for this small suite |
-| `npm run check:full` | Whole-repository formatting and fast coverage plus package dry run                                                          | Roughly 10–60 s / one line plus log | Handoff and Ubuntu CI                                 |
-| `npm run typecheck`  | TypeScript project (`tsconfig.json#compilerOptions`)                                                                        | Roughly 2–10 s / diagnostics        | Editing extension code                                |
-| `npm run test`       | XML/stream bounds, UTF-8 and cancellation (`test/security.test.mjs#test`)                                                   | Roughly 1–10 s / assertions         | Editing protected behavior; both wrappers             |
-| `npm pack --dry-run` | Published allowlist (`package.json#files`)                                                                                  | Roughly 1–5 s / file list           | Release preparation; full wrapper                     |
+```sh
+check() (
+  name=$1
+  shift
+  mkdir -p .kitchen/logs || exit
+  log=$(mktemp ".kitchen/logs/$name.XXXXXX") || exit
+  if "$@" >"$log" 2>&1; then
+    printf 'PASS: %s; log: %s\n' "$name" "$log"
+  else
+    status=$?
+    printf 'FAIL: %s (exit %s); log: %s\n' "$name" "$status" "$log"
+    exit "$status"
+  fi
+)
+```
+
+The helper saves stdout and stderr, prints one result line, and returns the command's exit status.
+
+| Check                               | Coverage                                                                                                                    | Runtime / output                    | Use                                                   |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- | ----------------------------------------------------- |
+| `npm run check:fast --silent`       | Changed-file Prettier, full TypeScript, all retained assertions, all doc references; full-file fallback with no changed set | Roughly 5–30 s / one line plus log  | Each commit; full-suite fallback for this small suite |
+| `npm run check:full --silent`       | Whole-repository formatting and fast coverage plus package dry run                                                          | Roughly 10–60 s / one line plus log | Handoff and Ubuntu CI                                 |
+| `check typecheck npm run typecheck` | TypeScript project (`tsconfig.json#compilerOptions`)                                                                        | Roughly 2–10 s / one line plus log  | Editing extension code                                |
+| `check test npm run test`           | XML/stream bounds, UTF-8 and cancellation (`test/security.test.mjs#test`)                                                   | Roughly 1–10 s / one line plus log  | Editing protected behavior; both wrappers             |
+| `check package npm pack --dry-run`  | Published allowlist (`package.json#files`)                                                                                  | Roughly 1–5 s / one line plus log   | Release preparation; full wrapper                     |
 
 File selection: `scripts/check.mjs#selected`. References: `scripts/check_refs.py#main`, including README explicitly. CI: `.github/workflows/check.yml#check`; existing publication/CI gates remain intact.
 
